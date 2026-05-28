@@ -1,0 +1,4631 @@
+{
+  "name": "Clientes Empresas (completo)",
+  "description": "Proceso completo reconstruido del Excel real, vía output del script Python (Banco Galicia/Ejemplo de respuesta/clientes_empresas.json). Bronze stg_nv.nv_empresas + Silver c360_temp.nv_party_indiv + lookups y marts Gold.",
+  "lastUpdate": "2026-05-22",
+  "responsible": "Mariana Barneda",
+  "changeHistory": [
+    {
+      "version": "1.0",
+      "date": "2024-01-15",
+      "author": "Mariana Barneda",
+      "details": "Creación del proceso inicial."
+    },
+    {
+      "version": "1.1",
+      "date": "2024-06-01",
+      "author": "Mariana Barneda",
+      "details": "Ajustes en responsables y descripción."
+    }
+  ],
+  "stages": {
+    "bronze": [
+      {
+        "id": 1,
+        "source": {
+          "name": "NV_empresas",
+          "system": "NV",
+          "description": "Novedades de clientes empresas — archivo plano de ancho fijo.",
+          "contact": "Juan Pérez",
+          "type": "TEXT",
+          "text": {
+            "server": "powercenter03",
+            "path": "\\\\powercenter03\\FTPRoot\\Archivos\\SrcFiles",
+            "file": "NV_empresas",
+            "fileType": "TXT",
+            "recordType": "Fixed Width",
+            "headerLines": 1,
+            "footerLines": 10,
+            "containsFieldTitles": false,
+            "frequency": "Daily"
+          }
+        },
+        "destination": {
+          "schema": "stg_nv",
+          "table": "nv_empresas",
+          "distributionKey": "num_clie",
+          "sortKey": "num_clie, proceso_fc",
+          "encode": "auto"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "num_clie",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "num_clie",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_clave_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_clave_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 3,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_palabras_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_palabras_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_clave_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_clave_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_palabras_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_palabras_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 6,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_clave_3",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_clave_3",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 7,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_palabras_3",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_palabras_3",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 8,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_clave_4",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_clave_4",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 9,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_palabras_4",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_palabras_4",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 10,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_clave_5",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_clave_5",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 11,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "clave_palabras_5",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "clave_palabras_5",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 12,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "denominacion_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "denominacion_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 13,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "denominacion_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "denominacion_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 14,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "denominacion_3",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "denominacion_3",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 15,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "denominacion_4",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "denominacion_4",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 16,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "denominacion_5",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "denominacion_5",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 17,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fecha_de_cambio_1",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fecha_de_cambio_1",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 18,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fecha_de_cambio_2",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fecha_de_cambio_2",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 19,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fecha_de_cambio_3",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fecha_de_cambio_3",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 20,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fecha_de_cambio_4",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fecha_de_cambio_4",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 21,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fecha_de_cambio_5",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fecha_de_cambio_5",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 22,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "natj_c",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "natj_c",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 23,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "natj_adi",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "natj_adi",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 24,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "act_c",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "act_c",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 25,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "dnrp",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "dnrp",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 26,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cuit",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cuit",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 27,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "inscripto",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "inscripto",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 28,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "numbru",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "numbru",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 29,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "jurbru",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "jurbru",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 30,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "igan",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "igan",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 31,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ajuste",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "ajuste",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 32,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "iva",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "iva",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 33,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ibrutos",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "ibrutos",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 34,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_pais_nac",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cod_pais_nac",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 35,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "filler_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "filler_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 36,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "funcionario",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "funcionario",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 37,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "dim_pocu",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "dim_pocu",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 38,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cont_ape",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cont_ape",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 39,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cont_tele",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cont_tele",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 40,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "c_potencial",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "c_potencial",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 41,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "division",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "division",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 42,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "mbaja",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "mbaja",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 43,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fbaja",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fbaja",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 44,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "imp_exp",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "imp_exp",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 45,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "f_cont",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "f_cont",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 46,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "f_insc",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "f_insc",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 47,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "insc_t",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "insc_t",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 48,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "insc_n",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "insc_n",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 49,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "insc_tfl",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "insc_tfl",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 50,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "insc_jur_c",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "insc_jur_c",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 51,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "insc_jur_d",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "insc_jur_d",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 52,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fvto_acta",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fvto_acta",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 53,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fvto_cont",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fvto_cont",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 54,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "rein",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "rein",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 55,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "tot_pas",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "tot_pas",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 56,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "det_exen",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "det_exen",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 57,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "correo",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "correo",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 58,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "telex",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "telex",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 59,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fax",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "fax",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 60,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "t_tipo_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "t_tipo_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 61,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "t_tipo_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "t_tipo_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 62,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "t_numero_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "t_numero_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 63,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "t_numero_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "t_numero_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 64,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "t_interno_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "t_interno_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 65,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "t_interno_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "t_interno_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 66,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_tipo",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_tipo",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 67,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_calle",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_calle",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 68,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_calle_abrev",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_calle_abrev",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 69,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_numero",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_numero",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 70,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_piso",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_piso",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 71,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_depto",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_depto",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 72,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_comple_calle",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_comple_calle",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 73,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_entre_calle_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_entre_calle_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 74,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_entre_calle_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_entre_calle_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 75,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_cpost",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "d_cpost",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 76,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_cpa",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_cpa",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 77,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_partido",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_partido",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 78,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_loc",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_loc",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 79,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_prov_c",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_prov_c",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 80,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_pais_c",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_pais_c",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 81,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_latitud",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "d_latitud",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 82,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_longitud",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "d_longitud",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 83,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_est_georef",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "d_est_georef",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 84,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fe_d_georef",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fe_d_georef",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 85,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_veri",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "d_veri",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 86,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_verf",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "d_verf",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 87,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_cod_canal_act",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_cod_canal_act",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 88,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_txt_canal_act",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "d_txt_canal_act",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 89,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "d_fe_ult_act",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "d_fe_ult_act",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 90,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fec_bala",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fec_bala",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 91,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "act_cte",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "act_cte",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 92,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "activo",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "activo",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 93,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "pas_cte",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "pas_cte",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 94,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "vta_anual",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "vta_anual",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 95,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "act_pat",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "act_pat",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 96,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "resultado",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "resultado",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 97,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ventas",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "ventas",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 98,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ventas_fec",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "ventas_fec",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 99,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cuit_cdi",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cuit_cdi",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 100,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "falta",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "falta",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 101,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "segmento",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "segmento",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 102,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "imp_ingr_anuales",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "imp_ingr_anuales",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 103,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fecha_ing_anuales",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fecha_ing_anuales",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 104,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_segmento",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cod_segmento",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 105,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fe_clasificacion",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fe_clasificacion",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 106,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_segmento_99",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cod_segmento_99",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 107,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "suc_madre",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "suc_madre",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 108,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ma_vigente",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "ma_vigente",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 109,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ma_bastan",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "ma_bastan",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 110,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ma_excepcion",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "ma_excepcion",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 111,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ma_origen",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "ma_origen",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 112,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_activ_sec",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cod_activ_sec",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 113,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fe_act_activ_ppal",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "fe_act_activ_ppal",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 114,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_activ_afip",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cod_activ_afip",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 115,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ma_cliente_real",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "ma_cliente_real",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 116,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fe_alta_cliente_real",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "fe_alta_cliente_real",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 117,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_opcion_envio_ec",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cod_opcion_envio_ec",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 118,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fe_opcion_envio_ec",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "fe_opcion_envio_ec",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 119,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ma_no_posee_mail",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "ma_no_posee_mail",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 120,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fe_no_posee_mail",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "fe_no_posee_mail",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 121,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "txt_no_posee_mail",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "txt_no_posee_mail",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 122,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "nro_ident_trib_ext_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "nro_ident_trib_ext_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 123,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_pais_trib_ext_1",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cod_pais_trib_ext_1",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 124,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "nro_ident_trib_ext_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "nro_ident_trib_ext_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 125,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_pais_trib_ext_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cod_pais_trib_ext_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 126,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "nro_ident_trib_ext_3",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "nro_ident_trib_ext_3",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 127,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_pais_trib_ext_3",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cod_pais_trib_ext_3",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 128,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_pais_resid_hab",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cod_pais_resid_hab",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 129,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_cond_ingreso",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cod_cond_ingreso",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 130,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "fe_renov_doc_ext",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "fe_renov_doc_ext",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 131,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_estado",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cod_estado",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 132,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "txt_candado",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "txt_candado",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 133,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ti_cierre",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "ti_cierre",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 134,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_ieric",
+              "type": "NUMERIC"
+            },
+            "destination": {
+              "field": "cod_ieric",
+              "type": "NUMERIC",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 135,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cod_sector_contab",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "cod_sector_contab",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 136,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "filler_2",
+              "type": "CHARACTER"
+            },
+            "destination": {
+              "field": "filler_2",
+              "type": "CHARACTER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 137,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "proceso_fc",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "proceso_fc",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 138,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "audit_created_ts",
+              "type": "TIMESTAMP"
+            },
+            "destination": {
+              "field": "audit_created_ts",
+              "type": "TIMESTAMP",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": [
+          {
+            "id": 1,
+            "description": "Borrar registros del día de proceso para soportar reproceso + retención.",
+            "sql": "DELETE FROM stg_nv.nv_empresas WHERE proceso_fc = FechaProceso(ODATE) OR proceso_fc < FechaProceso(ODATE) - 7"
+          }
+        ]
+      }
+    ],
+    "silver": [
+      {
+        "id": 1,
+        "source": {
+          "schema": "stg_nv",
+          "table": "nv_empresas",
+          "filter": "proceso_fc = FechaProceso(ODATE)"
+        },
+        "destination": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv",
+          "distributionKey": "party_id",
+          "sortKey": "party_id",
+          "encode": "auto"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "TRANSFORMATION",
+            "transformation": "CAST(num_clie AS DECIMAL(18,0))",
+            "destination": {
+              "field": "party_id",
+              "type": "DECIMAL(18,0)",
+              "nullable": false,
+              "isKey": true
+            },
+            "source": {
+              "field": "num_clie",
+              "type": "VARCHAR(10)"
+            }
+          },
+          {
+            "id": 2,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "doc_t_1",
+              "type": ""
+            },
+            "destination": {
+              "field": "party_ident_1_type_cd",
+              "type": "CHAR(2)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 3,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "doc_n_1",
+              "type": ""
+            },
+            "destination": {
+              "field": "party_Ident_1_value",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "doc_t_2",
+              "type": ""
+            },
+            "destination": {
+              "field": "party_ident_2_type_cd",
+              "type": "CHAR(2)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "doc_n_2",
+              "type": ""
+            },
+            "destination": {
+              "field": "party_Ident_2_value",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 6,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "cuit",
+              "type": ""
+            },
+            "destination": {
+              "field": "tax_ident_number",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 7,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ape",
+              "type": ""
+            },
+            "destination": {
+              "field": "party_last_name",
+              "type": "VARCHAR(60)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 8,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "nomb",
+              "type": ""
+            },
+            "destination": {
+              "field": "party_first_name",
+              "type": "VARCHAR(60)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 9,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(SUBSTR(falta, 1, 4) + '-' + SUBSTR(falta, 5, 2) + '-' + SUBSTR(falta, 7, 2) AS DATE) es una fecha valida\nEntonces \nCAST(SUBSTR(falta, 1, 4) + '-' + SUBSTR(falta, 5, 2) + '-' + SUBSTR(falta, 7, 2) AS DATE)\nSino NULL\n\nEn caso de que no sea DATE se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "party_start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "falta",
+              "type": ""
+            }
+          },
+          {
+            "id": 10,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(SUBSTR(fbaja, 1, 4) + '-' + SUBSTR(fbaja, 5, 2) + '-' + SUBSTR(fbaja, 7, 2) AS DATE) es una fecha valida\nEntonces\nCAST(SUBSTR(fbaja, 1, 4) + '-' + SUBSTR(fbaja, 5, 2) + '-' + SUBSTR(fbaja, 7, 2) AS DATE)\nSino NULL\n\nEn caso de que no sea DATE se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "party_end_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "fbaja",
+              "type": ""
+            }
+          },
+          {
+            "id": 11,
+            "type": "TRANSFORMATION",
+            "transformation": "Si \nCAST(\nSUBSTRING(\nCAST((case    when cast(fultact as integer) between 500101 and 991231\n        then cast(fultact as integer) + 19000000\n        else cast(fultact as integer) + 20000000\nend) AS CHAR(8)) , 1, 4) + '-' +\nSUBSTRING(\nCAST((case    when cast(fultact as integer) between 500101 and 991231\n        then cast(fultact as integer) + 19000000\n        else cast(fultact as integer) + 20000000\nend) AS CHAR(8)) , 5, 2) + '-' +\nSUBSTRING(\nCAST((case    when cast(fultact as integer) between 500101 and 991231\n        then cast(fultact as integer) + 19000000\n        else cast(fultact as integer) + 20000000\nend) AS CHAR(8)) , 7, 2) AS DATE) \n es una fecha valida\nEntonces\nCAST(\nSUBSTRING(\nCAST((case    when cast(fultact as integer) between 500101 and 991231\n        then cast(fultact as integer) + 19000000\n        else cast(fultact as integer) + 20000000\nend) AS CHAR(8)) , 1, 4) + '-' +\nSUBSTRING(\nCAST((case    when cast(fultact as integer) between 500101 and 991231\n        then cast(fultact as integer) + 19000000\n        else cast(fultact as integer) + 20000000\nend) AS CHAR(8)) , 5, 2) + '-' +\nSUBSTRING(\nCAST((case    when cast(fultact as integer) between 500101 and 991231\n        then cast(fultact as integer) + 19000000\n        else cast(fultact as integer) + 20000000\nend) AS CHAR(8)) , 7, 2) AS DATE)\nSino NULL\n\nEn caso de que no sea DATE se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "last_modif_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "fultact",
+              "type": ""
+            }
+          },
+          {
+            "id": 12,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "segmento",
+              "type": ""
+            },
+            "destination": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 13,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(suc_madre AS INTEGER) es numérico\nEntonces CAST(suc_madre AS INTEGER)\nElse NULL\n\nEn caso de que no sea INTEGER se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "branch_open_id",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "suc_madre",
+              "type": ""
+            }
+          },
+          {
+            "id": 14,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(cod_estado AS INTEGER) es numérico\nEntonces CAST(cod_estado AS INTEGER)\nSino NULL\n\nEn caso de que no sea INTEGER se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "party_status_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "ma_vigente",
+              "type": ""
+            }
+          },
+          {
+            "id": 15,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "ma_cliente_real",
+              "type": ""
+            },
+            "destination": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 16,
+            "type": "TRANSFORMATION",
+            "transformation": "SI CAST(SUBSTR(fe_alta_cliente_real , 1, 4) + '-' + SUBSTR(fe_alta_cliente_real , 5, 2) + '-' + SUBSTR(fe_alta_cliente_real , 7, 2) AS DATE) es una fecha valida\nEntonces \nCAST(SUBSTR(fe_alta_cliente_real , 1, 4) + '-' + SUBSTR(fe_alta_cliente_real , 5, 2) + '-' + SUBSTR(fe_alta_cliente_real , 7, 2) AS DATE)\nElse NULL\n\nEn caso de que no sea DATE  se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "party_start_mod_aten_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "fe_alta_cliente_real",
+              "type": ""
+            }
+          },
+          {
+            "id": 17,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(SUBSTR(fnac  , 1, 4) + '-' + SUBSTR(fnac  , 5, 2) + '-' + SUBSTR(fnac , 7, 2) AS DATE) es una fecha valida\nEntonces\nCAST(SUBSTR(fnac  , 1, 4) + '-' + SUBSTR(fnac  , 5, 2) + '-' + SUBSTR(fnac , 7, 2) AS DATE)\nElse NULL\n\nEn caso de que no sea DATE se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "birth_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "fnac",
+              "type": ""
+            }
+          },
+          {
+            "id": 18,
+            "type": "TRANSFORMATION",
+            "transformation": "SI CAST(lnac_cpa AS SMALLINT) es numérico \nEntonces CAST(lnac_cpa AS SMALLINT)\nElse NULL\n\nEn caso de que no sea SMALLINT se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "birth_country_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "lnac_cpa",
+              "type": ""
+            }
+          },
+          {
+            "id": 19,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(lnac_cpr AS SMALLINT) es numérico \nEntonces CAST(lnac_cpr AS SMALLINT) \nElse NULL\n\nEn caso de que no sea SMALLINT se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "province_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "lnac_cpr",
+              "type": ""
+            }
+          },
+          {
+            "id": 20,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(nac_c  AS SMALLINT) es numérico \nEntonces CAST(nac_c AS SMALLINT) \nElse NULL\n\nEn caso de que no sea SMALLINT se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "nationality_country_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "nac_c",
+              "type": ""
+            }
+          },
+          {
+            "id": 21,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "sexo",
+              "type": ""
+            },
+            "destination": {
+              "field": "gender_cd",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 22,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "eciv",
+              "type": ""
+            },
+            "destination": {
+              "field": "marital_status_cd",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 23,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(prof_c AS SMALLINT) es numérico \nEntonces CAST(prof_c AS SMALLINT)\nElse NULL\n\nEn caso de que no sea SMALLINT se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "profession_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "prof_c",
+              "type": ""
+            }
+          },
+          {
+            "id": 24,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(act_c AS INTEGER) es numérico \nEntonces CAST(act_c AS INTEGER)\nElse NULL\n\nEn caso de que no sea INTEGER se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "activity_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "act_c",
+              "type": ""
+            }
+          },
+          {
+            "id": 25,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "emp_bco",
+              "type": ""
+            },
+            "destination": {
+              "field": "bank_employee_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 26,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(igan AS SMALLINT) es numérico \nEntonces CAST(igan AS SMALLINT)\nElse NULL\n\nEn caso de que no sea SMALLINT se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "igan",
+              "type": ""
+            }
+          },
+          {
+            "id": 27,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(iva AS SMALLINT) es numérico \nEntonces CAST(iva AS SMALLINT)\nElse NULL\n\nEn caso de que no sea SMALLINT se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "iva",
+              "type": ""
+            }
+          },
+          {
+            "id": 28,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(ibrutos AS SMALLINT) es numérico \nEntonces CAST(ibrutos AS SMALLINT)\nElse NULL\n\nEn caso de que no sea SMALLINT se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "ibrutos",
+              "type": ""
+            }
+          },
+          {
+            "id": 29,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(cod_activ_afip  AS INTEGER) es numérico \nEntonces CAST(cod_activ_afip  AS INTEGER)\nElse NULL\n\nEn caso de que no sea INTEGER se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "cod_activ_afip",
+              "type": ""
+            }
+          },
+          {
+            "id": 30,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(fe_fallecimiento  AS DATE) es una fecha valida \nEntonces CAST(fe_fallecimiento  AS DATE)\nSino NULL\n\nEn caso de que no sea DATE se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "death_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "fe_fallecimiento",
+              "type": ""
+            }
+          },
+          {
+            "id": 31,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "txt_info_fallec",
+              "type": ""
+            },
+            "destination": {
+              "field": "death_reported",
+              "type": "VARCHAR(30)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 32,
+            "type": "TRANSFORMATION",
+            "transformation": "Si CAST(fe_info_fallec   AS DATE) es una fecha válida\nEntonces CAST(fe_fallecimiento  AS DATE)\nSino NULL\n\nEn caso de que no sea DATE se registra como error, en la tabla de Rechazos -->",
+            "destination": {
+              "field": "death_reported_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "fe_info_fallec",
+              "type": ""
+            }
+          }
+        ],
+        "before": [
+          {
+            "id": 1,
+            "description": "Limpiar staging antes del re-cálculo.",
+            "sql": "DELETE FROM c360_temp.nv_party_indiv"
+          }
+        ]
+      }
+    ],
+    "gold": [
+      {
+        "id": 1,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_party_ident_type"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_ident_1_type_cd",
+              "type": "CHAR(2)"
+            },
+            "destination": {
+              "field": "party_ident_type_cd",
+              "type": "CHAR(2)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || party_ident_1_type_cd",
+            "destination": {
+              "field": "party_ident_type_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_ident_1_type_cd",
+              "type": "CHAR(2)"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 2,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_segment"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)"
+            },
+            "destination": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || segment_cd",
+            "destination": {
+              "field": "segment_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 3,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_branch"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "branch_open_id",
+              "type": "INTEGER"
+            },
+            "destination": {
+              "field": "branch_id",
+              "type": "INTEGER",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || branch_open_id",
+            "destination": {
+              "field": "branch_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "branch_open_id",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 4,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_party_status"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_status_cd",
+              "type": "INTEGER"
+            },
+            "destination": {
+              "field": "party_status_cd",
+              "type": "INTEGER",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || party_status_cd",
+            "destination": {
+              "field": "party_status_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_status_cd",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 5,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_party_mod_aten"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)"
+            },
+            "destination": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || party_mod_aten_cd",
+            "destination": {
+              "field": "party_mod_aten_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 6,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_country"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "birth_country_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "country_cd",
+              "type": "SMALLINT",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || birth_country_cd",
+            "destination": {
+              "field": "country_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "birth_country_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 7,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_province"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "province_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "province_cd",
+              "type": "INTEGER",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || province_cd",
+            "destination": {
+              "field": "province_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "province_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 8,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_gender"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "gender_cd",
+              "type": "CHAR(1)"
+            },
+            "destination": {
+              "field": "gender_cd",
+              "type": "CHAR(2)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || sexo",
+            "destination": {
+              "field": "gender_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "gender_cd",
+              "type": "CHAR(1)"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 9,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_marital_status"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "marital_status_cd",
+              "type": "CHAR(1)"
+            },
+            "destination": {
+              "field": "marital_status_cd",
+              "type": "CHAR(2)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || marital_status_cd",
+            "destination": {
+              "field": "marital_status_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "marital_status_cd",
+              "type": "CHAR(1)"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 10,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_profession"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "profession_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "profession_cd",
+              "type": "SMALLINT",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || profession_cd",
+            "destination": {
+              "field": "profesion_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "profession_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 11,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_activity"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "activity_cd",
+              "type": "INTEGER"
+            },
+            "destination": {
+              "field": "activity_cd",
+              "type": "INTEGER",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || act_c",
+            "destination": {
+              "field": "actividad_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "activity_cd",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 12,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_tax_income_status"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || tax_income_status_cd",
+            "destination": {
+              "field": "tax_income_status_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 13,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_iva_status"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || iva",
+            "destination": {
+              "field": "iva_status_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 14,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_iibb_status"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || ibrutos",
+            "destination": {
+              "field": "iibb_status_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 15,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "lk_afip_activity"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "TRANSFORMATION",
+            "transformation": "CAST(cod_activ_afip AS INTEGER)",
+            "destination": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER",
+              "nullable": false,
+              "isKey": true
+            },
+            "source": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "\"Desc. \" || ibrutos",
+            "destination": {
+              "field": "afip_activity_desc",
+              "type": "VARCHAR(100)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 3,
+            "type": "FUNCTION",
+            "function": "CURRENT_DATE",
+            "destination": {
+              "field": "start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'S'",
+            "destination": {
+              "field": "maintenance_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "TRANSFORMATION",
+            "transformation": "Constante = 'N'",
+            "destination": {
+              "field": "default_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 16,
+        "source": {
+          "schema": "c360_tables",
+          "table": "party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "party_indiv_hist"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "TRANSFORMATION",
+            "transformation": "Parametro: FechaProceso (ODATE)",
+            "destination": {
+              "field": "process_dt",
+              "type": "DATE",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_id",
+              "type": "DECIMAL(18,0)"
+            },
+            "destination": {
+              "field": "party_id",
+              "type": "DECIMAL(18,0)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 3,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_ident_1_type_cd",
+              "type": "CHAR(2)"
+            },
+            "destination": {
+              "field": "party_ident_1_type_cd",
+              "type": "CHAR(2)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_Ident_1_value",
+              "type": "CHAR(20)"
+            },
+            "destination": {
+              "field": "party_Ident_1_value",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 5,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_ident_2_type_cd",
+              "type": "CHAR(2)"
+            },
+            "destination": {
+              "field": "party_ident_2_type_cd",
+              "type": "CHAR(2)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 6,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_Ident_2_value",
+              "type": "CHAR(20)"
+            },
+            "destination": {
+              "field": "party_Ident_2_value",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 7,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "tax_ident_number",
+              "type": "CHAR(20)"
+            },
+            "destination": {
+              "field": "tax_ident_number",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 8,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_last_name",
+              "type": "VARCHAR(60)"
+            },
+            "destination": {
+              "field": "party_last_name",
+              "type": "VARCHAR(60)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 9,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_first_name",
+              "type": "VARCHAR(60)"
+            },
+            "destination": {
+              "field": "party_first_name",
+              "type": "VARCHAR(60)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 10,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_start_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "party_start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 11,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_end_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "party_end_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 12,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "last_modif_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "last_modif_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 13,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)"
+            },
+            "destination": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 14,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "branch_open_id",
+              "type": "INTEGER"
+            },
+            "destination": {
+              "field": "branch_open_id",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 15,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_status_cd",
+              "type": "INTEGER"
+            },
+            "destination": {
+              "field": "party_status_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 16,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)"
+            },
+            "destination": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 17,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_start_mod_aten_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "party_start_mod_aten_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 18,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "birth_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "birth_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 19,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "birth_country_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "birth_country_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 20,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "province_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "province_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 21,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "nationality_country_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "nationality_country_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 22,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "gender_cd",
+              "type": "CHAR(1)"
+            },
+            "destination": {
+              "field": "gender_cd",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 23,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "marital_status_cd",
+              "type": "CHAR(1)"
+            },
+            "destination": {
+              "field": "marital_status_cd",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 24,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "profession_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "profession_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 25,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "activity_cd",
+              "type": "INTEGER"
+            },
+            "destination": {
+              "field": "activity_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 26,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "bank_employee_ind",
+              "type": "CHAR(1)"
+            },
+            "destination": {
+              "field": "bank_employee_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 27,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 28,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 29,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT"
+            },
+            "destination": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 30,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER"
+            },
+            "destination": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 31,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "death_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "death_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 32,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "death_reported",
+              "type": "VARCHAR(30)"
+            },
+            "destination": {
+              "field": "death_reported",
+              "type": "VARCHAR(30)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 33,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "death_reported_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "death_reported_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 34,
+            "type": "FUNCTION",
+            "function": "CURRENT_TIMESTAMP",
+            "destination": {
+              "field": "record_created_dttm",
+              "type": "TIMESTAMP",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 35,
+            "type": "FUNCTION",
+            "function": "CURRENT_TIMESTAMP",
+            "destination": {
+              "field": "record_update_dttm",
+              "type": "TIMESTAMP",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      },
+      {
+        "id": 17,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv"
+        },
+        "destination": {
+          "schema": "c360_tables",
+          "table": "party_indiv"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_id",
+              "type": "DECIMAL(18,0)"
+            },
+            "destination": {
+              "field": "party_id",
+              "type": "DECIMAL(18,0)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "TRANSFORMATION",
+            "transformation": "Si party_ident_1_type_cd ES Null o trim(party_ident_1_type_cd) = ''\nEntonces Asigno DEFAULT\nSino trim(party_ident_1_type_cd)\n\nAsignar DEFAULT\nselect party_ident_type_cd \nfrom c360_tables.lk_party_ident_type\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "party_ident_1_type_cd",
+              "type": "CHAR(2)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_ident_1_type_cd",
+              "type": "CHAR(2)"
+            }
+          },
+          {
+            "id": 3,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_Ident_1_value",
+              "type": "CHAR(20)"
+            },
+            "destination": {
+              "field": "party_Ident_1_value",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 4,
+            "type": "TRANSFORMATION",
+            "transformation": "Si party_ident_2_type_cd ES Null o trim(party_ident_2_type_cd) = ''\nEntonces Asigno DEFAULT\nSino trim(party_ident_2_type_cd)\n\nAsignar DEFAULT\nselect party_ident_type_cd \nfrom c360_tables.lk_party_ident_type\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "party_ident_2_type_cd",
+              "type": "CHAR(2)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_ident_2_type_cd",
+              "type": "CHAR(2)"
+            }
+          },
+          {
+            "id": 5,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_Ident_2_value",
+              "type": "CHAR(20)"
+            },
+            "destination": {
+              "field": "party_Ident_2_value",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 6,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "tax_ident_number",
+              "type": "CHAR(20)"
+            },
+            "destination": {
+              "field": "tax_ident_number",
+              "type": "CHAR(20)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 7,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_last_name",
+              "type": "VARCHAR(60)"
+            },
+            "destination": {
+              "field": "party_last_name",
+              "type": "VARCHAR(60)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 8,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_first_name",
+              "type": "VARCHAR(60)"
+            },
+            "destination": {
+              "field": "party_first_name",
+              "type": "VARCHAR(60)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 9,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "party_start_dt",
+              "type": "DATE"
+            },
+            "destination": {
+              "field": "party_start_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 10,
+            "type": "TRANSFORMATION",
+            "transformation": "Si party_end_dt es Null\nEntonces '9999-12-31'\nSino party_end_dt",
+            "destination": {
+              "field": "party_end_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_end_dt",
+              "type": "DATE"
+            }
+          },
+          {
+            "id": 11,
+            "type": "TRANSFORMATION",
+            "transformation": "Si last_modif_dt es Null\nEntonces '9999-12-31'\nSino last_modif_dt",
+            "destination": {
+              "field": "last_modif_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "last_modif_dt",
+              "type": "DATE"
+            }
+          },
+          {
+            "id": 12,
+            "type": "TRANSFORMATION",
+            "transformation": "Si segment_cd ES Null o trim(segment_cd) = ''\nEntonces Asigno DEFAULT\nSino trim(segment_cd)\n\nAsignar DEFAULT\nselect segment_cd\nfrom c360_tables.lk_segment\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "segment_cd",
+              "type": "VARCHAR(2)"
+            }
+          },
+          {
+            "id": 13,
+            "type": "TRANSFORMATION",
+            "transformation": "Si branch_open_id ES Null o branch_open_id = 0\nEntonces Asigno DEFAULT\nSino branch_open_id\n\nAsignar DEFAULT\nselect branch_id \nfrom c360_tables.lk_branch\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "branch_open_id",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "branch_open_id",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 14,
+            "type": "TRANSFORMATION",
+            "transformation": "Si party_status_cd ES Null o party_status_cd = 0\nEntonces Asigno DEFAULT\nSino party_status_cd\n\nAsignar DEFAULT\nselect party_status_cd\nfrom c360_tables.lk_party_status\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "party_status_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_status_cd",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 15,
+            "type": "TRANSFORMATION",
+            "transformation": "Si party_mod_aten_cd ES Null o trim(party_mod_aten_cd) = ''\nEntonces Asigno DEFAULT\nSino trim(party_mod_aten_cd)\n\nAsignar DEFAULT\nselect party_mod_aten_cd\nfrom c360_tables.lk_party_mod_aten\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_mod_aten_cd",
+              "type": "VARCHAR(10)"
+            }
+          },
+          {
+            "id": 16,
+            "type": "TRANSFORMATION",
+            "transformation": "Si party_start_mod_aten_dt es Null\nEntonces '1900-01-01'\nSino party_last_modif_dt",
+            "destination": {
+              "field": "party_start_mod_aten_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "party_start_mod_aten_dt",
+              "type": "DATE"
+            }
+          },
+          {
+            "id": 17,
+            "type": "TRANSFORMATION",
+            "transformation": "Si party_last_modif_dt es Null\nEntonces '1900-01-01'\nSino party_last_modif_dt",
+            "destination": {
+              "field": "birth_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "birth_dt",
+              "type": "DATE"
+            }
+          },
+          {
+            "id": 18,
+            "type": "TRANSFORMATION",
+            "transformation": "Si birth_country_cd ES Null o birth_country_cd = 0\nEntonces Asigno DEFAULT\nSino birth_country_cd\n\nAsignar DEFAULT\nselect country_cd\nfrom c360_tables.lk_country\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "birth_country_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "birth_country_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 19,
+            "type": "TRANSFORMATION",
+            "transformation": "Si province_cd ES Null o province_cd = 0\nEntonces Asigno DEFAULT\nSino province_cd\n\nAsignar DEFAULT\nselect province_cd\nfrom c360_tables.lk_province\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "province_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "province_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 20,
+            "type": "TRANSFORMATION",
+            "transformation": "Si nationality_country_cd ES Null o nationality_country_cd = 0\nEntonces Asigno DEFAULT\nSino nationality_country_cd\n\nAsignar DEFAULT\nselect country_cd\nfrom c360_tables.lk_country\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "nationality_country_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "nationality_country_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 21,
+            "type": "TRANSFORMATION",
+            "transformation": "Si gender_cd ES Null o trim(gender_cd) = ''\nEntonces Asigno DEFAULT\nSino trim(gender_cd)\n\nAsignar DEFAULT\nselect gender_cd\nfrom c360_tables.lk_gender\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "gender_cd",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "gender_cd",
+              "type": "CHAR(1)"
+            }
+          },
+          {
+            "id": 22,
+            "type": "TRANSFORMATION",
+            "transformation": "Si marital_status_cd ES Null o trim(marital_status_cd) = ''\nEntonces Asigno DEFAULT\nSino trim(marital_status_cd)\n\nAsignar DEFAULT\nselect marital_status_cd\nfrom c360_tables.lk_marital_status\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "marital_status_cd",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "marital_status_cd",
+              "type": "CHAR(1)"
+            }
+          },
+          {
+            "id": 23,
+            "type": "TRANSFORMATION",
+            "transformation": "Si profession_cd ES Null o profession_cd = 0\nEntonces Asigno DEFAULT\nSino profession_cd\n\nAsignar DEFAULT\nselect profession_cd\nfrom c360_tables.lk_profession\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "profession_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "profession_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 24,
+            "type": "TRANSFORMATION",
+            "transformation": "Si activity_cd ES Null o activity_cd = 0\nEntonces Asigno DEFAULT\nSino activity_cd\n\nAsignar DEFAULT\nselect activity_cd\nfrom c360_tables.lk_activity\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "activity_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "activity_cd",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 25,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "bank_employee_ind",
+              "type": "CHAR(1)"
+            },
+            "destination": {
+              "field": "bank_employee_ind",
+              "type": "CHAR(1)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 26,
+            "type": "TRANSFORMATION",
+            "transformation": "Si tax_income_status_cd ES Null o tax_income_status_cd = 0\nEntonces Asigno DEFAULT\nSino tax_income_status_cd\n\nAsignar DEFAULT\nselect tax_income_status_cd\nfrom c360_tables.lk_tax_income_status\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "tax_income_status_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 27,
+            "type": "TRANSFORMATION",
+            "transformation": "Si iva_status_cd ES Null o iva_status_cd = 0\nEntonces Asigno DEFAULT\nSino iva_status_cd\n\nAsignar DEFAULT\nselect iva_status_cd\nfrom c360_tables.lk_iva_status\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "iva_status_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 28,
+            "type": "TRANSFORMATION",
+            "transformation": "Si iibb_status_cd ES Null o iibb_status_cd = 0\nEntonces Asigno DEFAULT\nSino iibb_status_cd\n\nAsignar DEFAULT\nselect iibb_status_cd\nfrom c360_tables.lk_iibb_status\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "iibb_status_cd",
+              "type": "SMALLINT"
+            }
+          },
+          {
+            "id": 29,
+            "type": "TRANSFORMATION",
+            "transformation": "Si afip_activity_cd ES Null o afip_activity_cd = 0\nEntonces Asigno DEFAULT\nSino afip_activity_cd\n\nAsignar DEFAULT\nselect afip_activity_cd\nfrom c360_tables.lk_afip_activity\nwhere default_ind = 'S'",
+            "destination": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "afip_activity_cd",
+              "type": "INTEGER"
+            }
+          },
+          {
+            "id": 30,
+            "type": "TRANSFORMATION",
+            "transformation": "Si death_dt es Null\nEntonces '9999-12-31'\nSino death_dt",
+            "destination": {
+              "field": "death_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "death_dt",
+              "type": "DATE"
+            }
+          },
+          {
+            "id": 31,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "death_reported",
+              "type": "VARCHAR(30)"
+            },
+            "destination": {
+              "field": "death_reported",
+              "type": "VARCHAR(30)",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 32,
+            "type": "TRANSFORMATION",
+            "transformation": "Si death_reported_dt es Null\nEntonces '9999-12-31'\nSino death_reported_dt",
+            "destination": {
+              "field": "death_reported_dt",
+              "type": "DATE",
+              "nullable": true,
+              "isKey": false
+            },
+            "source": {
+              "field": "death_reported_dt",
+              "type": "DATE"
+            }
+          },
+          {
+            "id": 33,
+            "type": "FUNCTION",
+            "function": "CURRENT_TIMESTAMP",
+            "destination": {
+              "field": "record_created_dttm",
+              "type": "TIMESTAMP",
+              "nullable": true,
+              "isKey": false
+            }
+          },
+          {
+            "id": 34,
+            "type": "FUNCTION",
+            "function": "CURRENT_TIMESTAMP",
+            "destination": {
+              "field": "record_update_dttm",
+              "type": "TIMESTAMP",
+              "nullable": true,
+              "isKey": false
+            }
+          }
+        ],
+        "before": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 40 33% 97%;
+    --surface: 0 0% 100%;
+    --ink: 30 8% 9%;
+    --muted: 30 6% 96%;
+    --muted-foreground: 30 6% 42%;
+    --line: 32 14% 88%;
+    --line-strong: 30 12% 78%;
+    --accent: 30 8% 9%;
+
+    --bronze: 25 60% 32%;
+    --bronze-soft: 30 50% 92%;
+    --silver: 215 14% 38%;
+    --silver-soft: 215 18% 94%;
+    --gold: 38 80% 32%;
+    --gold-soft: 42 70% 92%;
+
+    --danger: 4 70% 42%;
+    --success: 145 50% 28%;
+
+    --code-bg: 30 8% 9%;
+    --code-fg: 40 33% 97%;
+    --code-line: 30 6% 18%;
+  }
+
+  .dark {
+    --paper: 30 8% 7%;
+    --surface: 30 6% 10%;
+    --ink: 36 18% 92%;
+    --muted: 30 6% 13%;
+    --muted-foreground: 30 8% 58%;
+    --line: 30 6% 18%;
+    --line-strong: 30 6% 28%;
+    --accent: 36 18% 92%;
+
+    --bronze: 28 55% 65%;
+    --bronze-soft: 28 35% 16%;
+    --silver: 215 18% 70%;
+    --silver-soft: 215 14% 18%;
+    --gold: 40 70% 62%;
+    --gold-soft: 40 35% 16%;
+
+    --danger: 4 75% 62%;
+    --success: 145 50% 56%;
+
+    --code-bg: 30 8% 4%;
+    --code-fg: 36 18% 88%;
+    --code-line: 30 6% 14%;
+  }
+
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv02", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  *::selection {
+    background: hsl(var(--ink) / 0.92);
+    color: hsl(var(--paper));
+  }
+
+  /* hairline borders feel sharper at 1px on retina */
+  .hairline {
+    box-shadow: inset 0 0 0 1px hsl(var(--line));
+  }
+}
+
+@layer components {
+  .label-eyebrow {
+    @apply text-2xs uppercase tracking-label text-muted-foreground font-medium;
+  }
+
+  .num-display {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+
+  .mono {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-feature-settings: "zero", "ss03";
+  }
+
+  .focus-ring {
+    @apply outline-none ring-0 focus-visible:ring-2 focus-visible:ring-ink/20 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+
+  .layer-chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-2xs uppercase tracking-label font-medium border;
+  }
+
+  .layer-chip--bronze {
+    @apply text-bronze bg-bronze-soft border-bronze/15;
+  }
+
+  .layer-chip--silver {
+    @apply text-silver bg-silver-soft border-silver/20;
+  }
+
+  .layer-chip--gold {
+    @apply text-gold bg-gold-soft border-gold/20;
+  }
+}
+
+@layer utilities {
+  .bg-dotgrid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      hsl(var(--line-strong)) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* hide scrollbars but keep scroll */
+  .scrollbar-clean::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .scrollbar-clean::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--line-strong));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .scrollbar-clean::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

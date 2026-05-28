@@ -1,0 +1,168 @@
+{
+  "name": "Clientes Empresas",
+  "description": "Proceso para mapear clientes y empresas.",
+  "lastUpdate": "2024-06-01",
+  "responsible": "Mariana Barneda",
+  "changeHistory": [
+    {
+      "version": "1.0",
+      "date": "2024-01-15",
+      "author": "Mariana Barneda",
+      "details": "Creación del proceso inicial."
+    },
+    {
+      "version": "1.1",
+      "date": "2024-06-01",
+      "author": "Mariana Barneda",
+      "details": "Actualización de responsables y ajustes en la descripción."
+    }
+  ],
+  "stages": {
+    "bronze": [
+      {
+        "id": 1,
+        "source": {
+          "name": "NV_empresas",
+          "system": "NV",
+          "description": "Novedades de Clientes Empresas",
+          "contact": "Juan Pérez",
+          "type": "TEXT",
+          "text": {
+            "description": "Archivo de texto con novedades de clientes empresas.",
+            "server": "powecenter03",
+            "path": "\\\\powercenter03\\FTPRoot\\Archivos\\SrcFiles",
+            "file": "NV_empresas",
+            "fileType": "TXT",
+            "recordType": "Fixed Width",
+            "headerLines": 1,
+            "footerLines": 10,
+            "containsFieldTitles": false,
+            "frequency": "Daily"
+          }
+        },
+        "destination": {
+          "schema": "stg_nv",
+          "table": "nv_empresas",
+          "distributionKey": "num_clie",
+          "sortKey": "num_clie, proceso_fc",
+          "encode": "auto"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": {
+              "field": "empresa_id",
+              "type": "CHARACTER",
+              "length": 10,
+              "indexStart": 0,
+              "indexEnd": 9,
+              "number": 7,
+              "description": "Identificador único de la empresa.",
+              "nullable": false,
+              "isKey": true,
+              "isMultibyte": false
+            },
+            "destination": {
+              "field": "empresa_id",
+              "type": "VARCHAR(10)",
+              "nullable": false,
+              "isKey": true
+            },
+            "validations": {
+              "format": true,
+              "nullOrEmpty": false,
+              "validCode": false
+            }
+          }
+        ],
+        "before": [
+          {
+            "id": 1,
+            "description": "Borrar los registros correspondientes a la fecha de proceso, para soportar un reproceso",
+            "sql": "DELETE FROM stg_nv.nv_empresas WHERE proceso_fc = FechaProceso (ODATE) OR proceso_fc < FechaProceso (ODATE) - \"ParametroCantDiasResguardo\""
+          }
+        ]
+      }
+    ],
+    "silver": [
+      {
+        "id": 1,
+        "source": {
+          "schema": "stg_nv",
+          "table": "nv_empresas",
+          "filter": "proceso_fc = FechaProceso(ODATE)"
+        },
+        "destination": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv",
+          "distributionKey": "party_id",
+          "sortKey": "party_id",
+          "encode": "auto"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "TRANSFORMATION",
+            "source": { "field": "num_clie", "type": "VARCHAR(10)" },
+            "destination": {
+              "field": "party_id",
+              "type": "DECIMAL(18,0)",
+              "nullable": false,
+              "isKey": true
+            },
+            "transformation": "SI CAST(num_clie AS INT) < 1000 ENTONCES '00000' + num_clie SINO SI CAST(num_clie AS INT) < 10000 ENTONCES '0000' + num_clie SINO SI CAST(num_clie AS INT) < 100000 ENTONCES '000' + num_clie SINO SI CAST(num_clie AS INT) < 1000000 ENTONCES '00' + num_clie SINO SI CAST(num_clie AS INT) < 10000000 ENTONCES '0' + num_clie SINO num_clie"
+          }
+        ],
+        "before": [
+          {
+            "id": 1,
+            "description": "Eliminar todos los registros de la tabla c360_temp.nv_party_indiv",
+            "sql": "DELETE FROM c360_temp.nv_party_indiv"
+          }
+        ]
+      }
+    ],
+    "gold": [
+      {
+        "id": 1,
+        "source": {
+          "schema": "c360_temp",
+          "table": "nv_party_indiv",
+          "filter": "proceso_fc = FechaProceso(ODATE)"
+        },
+        "destination": {
+          "schema": "c360",
+          "table": "party",
+          "distributionKey": "party_id",
+          "sortKey": "party_id",
+          "encode": "auto"
+        },
+        "mappings": [
+          {
+            "id": 1,
+            "type": "DIRECT_MAPPING",
+            "source": { "field": "party_id", "type": "DECIMAL(18,0)" },
+            "destination": {
+              "field": "party_id",
+              "type": "DECIMAL(18,0)",
+              "nullable": false,
+              "isKey": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "FUNCTION",
+            "destination": {
+              "field": "fecha_carga",
+              "type": "DATE",
+              "nullable": false
+            },
+            "function": "ODATE fecha del proceso"
+          }
+        ],
+        "before": []
+      }
+    ]
+  }
+}
