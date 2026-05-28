@@ -1,6 +1,6 @@
 # Artifact Modeler — Prototipo 05
 
-App React frontend-only para modelar pipelines dbt (Bronze → Silver → Gold) del Banco Galicia. Reemplaza el flujo legacy Excel + script Python.
+App React frontend-only para modelar pipelines dbt (Bronze → Silver → Gold). Reemplaza el flujo legacy Excel + script Python.
 
 ## Paradigma
 

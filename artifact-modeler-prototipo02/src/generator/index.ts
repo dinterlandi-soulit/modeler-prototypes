@@ -11,7 +11,7 @@ export type GeneratedOutput = {
 /**
  * Arma el árbol completo de archivos del proyecto dbt a partir del Process.
  *
- * Estructura emitida (alineada con `Banco Galicia/Ejemplo de respuesta/`):
+ * Estructura emitida:
  *
  *   <slug>.zip
  *   ├── sources.yml                    (si hay Bronze steps)

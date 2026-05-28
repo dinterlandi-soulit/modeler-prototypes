@@ -1,6 +1,6 @@
 // Empaqueta los artefactos dbt en un zip listo para descargar.
 //
-// Estructura (alineada con Banco Galicia/Ejemplo de respuesta/):
+// Estructura (alineada con Ejemplo de respuesta/):
 //   <slug>/
 //     <slug>.json
 //     sources.yml

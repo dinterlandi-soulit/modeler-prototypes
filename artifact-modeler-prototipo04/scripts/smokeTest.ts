@@ -1,6 +1,6 @@
 /**
  * Smoke test: carga SoulIT/process.json (JSONC), corre los generators
- * y vuelca a `scripts/output/`. Imprime un reporte vs Banco Galicia/Ejemplo de respuesta/.
+ * y vuelca a `scripts/output/`. Imprime un reporte vs Ejemplo de respuesta/.
  *
  * Ejecutar:
  *   npx tsx scripts/smokeTest.ts
@@ -18,7 +18,7 @@ import { slugify } from '../src/utils/slug';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..', '..', '..');
 const PROCESS_JSON = join(ROOT, 'SoulIT', 'process.json');
-const EXAMPLE_DIR = join(ROOT, 'Banco Galicia', 'Ejemplo de respuesta');
+const EXAMPLE_DIR = join(ROOT, 'Ejemplo de respuesta');
 const OUT_DIR = resolve(__dirname, 'output');
 
 function stripJsonComments(input: string): string {
@@ -101,7 +101,7 @@ function main() {
   for (const f of ourFiles) console.log(`    · ${f}`);
 
   // 4) Comparar con Ejemplo de respuesta
-  console.log('\n[4] Diff vs Banco Galicia/Ejemplo de respuesta/ …');
+  console.log('\n[4] Diff vs Ejemplo de respuesta/ …');
   const exampleFiles = listFilesRec(EXAMPLE_DIR);
 
   const ours = new Set(ourFiles);

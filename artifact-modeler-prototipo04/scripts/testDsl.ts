@@ -1,6 +1,6 @@
 /**
  * Smoke tests del traductor DSL → SQL.
- * Casos reales extraídos de SoulIT/process.json y Banco Galicia/Ejemplo de respuesta/clientes_empresas.json.
+ * Casos reales extraídos de SoulIT/process.json y Ejemplo de respuesta/clientes_empresas.json.
  *
  * Ejecutar: npx tsx scripts/testDsl.ts
  */

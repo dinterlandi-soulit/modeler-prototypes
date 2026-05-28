@@ -51,7 +51,7 @@ export function EmptyState() {
           <div className="col-span-12 md:col-span-7 animate-fade-up">
             <div className="label-eyebrow mb-6 inline-flex items-center gap-2">
               <span className="inline-block size-1.5 rounded-full bg-ink" />
-              Prototipo 05 · Banco Galicia
+              Prototipo 05
             </div>
             <h1 className="font-serif text-[58px] leading-[1.02] tracking-tightest text-balance text-ink">
               Modelá tus pipelines{" "}

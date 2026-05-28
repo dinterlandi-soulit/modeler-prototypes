@@ -7,7 +7,7 @@ import { generateSchemaYaml, generateSourcesYaml } from './yaml'
 /**
  * Golden tests del generador.
  *
- * Usa un fixture inline inspirado en `Banco Galicia/Ejemplo de respuesta/`
+ * Usa un fixture inline
  * (un Bronze stg_nv.nv_empresas + un Silver c360_temp.nv_party_indiv que lo
  * referencia + un Gold c360_tables.party_indiv que referencia al Silver).
  *

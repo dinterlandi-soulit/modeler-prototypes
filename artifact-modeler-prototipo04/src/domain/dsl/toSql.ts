@@ -2,7 +2,7 @@
  * Traductor DSL español → SQL.
  *
  * Patrones soportados (vistos en SoulIT/process.json y en
- * Banco Galicia/Ejemplo de respuesta/clientes_empresas.json):
+ * Ejemplo de respuesta/clientes_empresas.json):
  *
  *  - Asignación directa:           "campo"                              → campo
  *  - "Asignación directa" textual: "Asignación directa"                 → (vacío + warning)

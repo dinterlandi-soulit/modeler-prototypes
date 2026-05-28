@@ -1,6 +1,6 @@
 # Artifact Modeler · Prototipo 04
 
-App React frontend-only para modelar procesos dbt de Banco Galicia (Bronze → Silver → Gold) y emitir los artefactos listos para dbt Labs como ZIP.
+App React frontend-only para modelar procesos dbt (Bronze → Silver → Gold) y emitir los artefactos listos para dbt Labs como ZIP.
 
 ## Stack
 
@@ -41,7 +41,7 @@ src/
 
 - Un único proceso activo en `localStorage` (clave `artifact-modeler-prototipo04:process`).
 - Import / Export JSON desde el header.
-- Export ZIP con artefactos dbt (estructura espejo de `Banco Galicia/Ejemplo de respuesta/`).
+- Export ZIP con artefactos dbt (estructura espejo de `Ejemplo de respuesta/`).
 
 ## Estado de implementación
 

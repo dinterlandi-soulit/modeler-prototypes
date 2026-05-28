@@ -91,7 +91,7 @@ export function ExportZipDialog() {
         {tab === 'zip' && (
           <Stack spacing={2}>
             <Typography variant="body2">
-              Genera un ZIP con la estructura espejo de <code>Banco Galicia/Ejemplo de respuesta/</code>:
+              Genera un ZIP con la estructura espejo de <code>Ejemplo de respuesta/</code>:
             </Typography>
             <Box component="ul" sx={{ pl: 3, fontFamily: 'monospace', fontSize: 13, m: 0 }}>
               <li>sources.yml</li>

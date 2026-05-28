@@ -1,5 +1,5 @@
 // Traductor de DSL en español → SQL (Redshift-flavored).
-// Cubre el mínimo viable del Excel de Banco Galicia.
+// Cubre el mínimo viable del Excel.
 // NO replicar bugs del Python (ver Análisis/02-bugs-python.md).
 
 const KW = {
